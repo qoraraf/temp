@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كيف تعمل الأشياء؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a friendly coach talking to 12-year-olds, short Arabic sentences, one idea at a time.
+IDEA: a science-museum bench: each exhibit is a real part on a table that you can spin and poke.
+PICTURE: a large live 3D model per exhibit (circuit, LED + resistor, distance sensor, servo) that reacts to the sliders.
+COLOUR and TYPE: white paper, dark ink; each exhibit owns one bright colour for its band; Baloo Bhaijaan 2 titles, Cairo text.
+LAYOUT: cover band, four tabs, then the model large with its controls beside it, explanation cards below; stacks on phones.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10151c);--ink:light-dark(#17202a,#eef2f6);--ink2:light-dark(#4a5868,#a9b6c4);
+  --panel:light-dark(#eef4f7,#18212b);--line:light-dark(#d6e0e8,#2b3744);--card:light-dark(#ffffff,#141b24);
+  --acc:#f5b301;--on:#1d1600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Cairo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.top{background:var(--acc);color:var(--on);padding:clamp(22px,4vw,44px) max(5vw,16px) 0;}
+.brand{font-weight:800;opacity:.85;margin:0 0 6px;font-size:15px}
+.lead{font-size:19px;max-width:44em;margin:0 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+.tabs button{flex:none;font:800 17px Cairo,sans-serif;border:0;border-radius:14px 14px 0 0;padding:12px 18px;min-height:48px;cursor:pointer;
+  background:rgba(255,255,255,.22);color:inherit}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.tabs b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);margin-inline-end:8px;font-size:15px}
+.tabs button:not([aria-selected=true]) b{background:rgba(255,255,255,.35);color:inherit}
+.sec{padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:stretch;margin:18px 0 26px}
+.fig{position:relative;min-height:460px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#24303d),light-dark(#dde7ee,#111820))}
+.fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.hint{position:absolute;bottom:10px;inset-inline-start:12px;margin:0;font-size:13px;font-weight:700;color:var(--ink2);
+  background:var(--card);padding:2px 10px;border-radius:99px;pointer-events:none;z-index:2}
+.err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700}
+.side{background:var(--panel);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:4px}
+.ctl output{font-weight:800;direction:ltr;unicode-bidi:isolate}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc2,#2563eb);direction:ltr;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:800 16px Cairo,sans-serif;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--acc2,#2563eb);border-color:transparent;color:#fff}
+.btn[aria-pressed=true]{border-color:var(--acc2,#2563eb);box-shadow:inset 0 0 0 2px var(--acc2,#2563eb)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc2,#2563eb)}
+.status{font-weight:800;padding:10px 14px;border-radius:12px;background:var(--card);border-inline-start:6px solid var(--st,#9aa6b2)}
+.big{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.1;direction:ltr;unicode-bidi:isolate}
+.read{background:var(--card);border-radius:14px;padding:12px 14px}
+.read p{margin:0}
+.read small{color:var(--ink2);font-weight:700;font-size:14px}
+.meter{position:relative;height:18px;border-radius:99px;background:light-dark(#e3eaef,#26313d);overflow:hidden;direction:ltr;margin-top:6px}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc2,#2563eb);border-radius:99px;transition:width .15s}
+.meter .mark{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.scale{display:flex;justify-content:space-between;direction:ltr;font-size:13px;color:var(--ink2);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.cards li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;counter-increment:s}
+.cards li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--on);font-weight:800;margin-bottom:6px}
+.cards p{margin:0}
+.eq{direction:ltr;text-align:right;font-weight:800;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;white-space:nowrap;overflow-x:auto}
+.try{margin-top:18px;background:light-dark(#fff8d6,#2a2410);border-radius:18px;padding:16px 20px}
+.try h3{margin-bottom:4px}
+.try p{margin:0}
+.formula{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.formula .big{background:var(--card);padding:6px 16px;border-radius:14px}
+svg.sig{width:100%;height:120px;display:block;direction:ltr}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.foot{padding:20px max(5vw,16px);color:var(--ink2);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+@media(max-width:600px){.fig{min-height:310px}body{font-size:16px}.tabs button{font-size:15px;padding:10px 12px}}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <p class="brand">YourCoach · Arduino</p>
+  <h1>كيف تعمل الأشياء؟</h1>
+  <p class="lead">أربع تجارب ثلاثية الأبعاد. اسحب المشهد بإصبعك أو بالفأرة لتدور حوله، وغيّر الأرقام لترى ماذا يحدث.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-go="circuit"><b>1</b>الدائرة الكهربائية</button>
+    <button role="tab" data-go="ohm"><b>2</b>قانون أوم و الـLED</button>
+    <button role="tab" data-go="ultrasonic"><b>3</b>حساس المسافة</button>
+    <button role="tab" data-go="servo"><b>4</b>محرك السيرفو</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- 1 circuit -->
+<section class="sec" id="sec-circuit" data-k="circuit" data-acc="#f5b301" data-on="#1d1600" data-acc2="#c27c00" hidden><div class="wrap">
+  <h2>الدائرة الكهربائية البسيطة</h2>
+  <p class="lead">الكهرباء تحتاج <b>طريقًا مغلقًا</b> مثل الحلقة. تخرج من البطارية، تمشي في الأسلاك، تمر في الـLED، ثم تعود إلى البطارية. النقاط الصفراء هي التيار وهو يمشي.</p>
+  <div class="lab">
+    <div class="fig" id="f-circuit"><p class="hint">اسحب لتدوير المشهد</p></div>
+    <div class="side">
+      <div class="row">
+        <button class="btn main" id="c-sw">افتح المفتاح</button>
+        <button class="btn" id="c-flip">اقلب الـLED</button>
+      </div>
+      <div class="status" id="c-st"></div>
+      <div class="read"><p><b>القاعدة الذهبية:</b> إذا انقطع الطريق في أي مكان، يتوقف التيار كله، ويطفأ الضوء.</p></div>
+      <div class="read"><p><b>الـLED له اتجاه.</b> الرجل الطويلة (+) نحو الطرف الموجب للبطارية. إذا قلبناه لا يمر التيار.</p></div>
+    </div>
+  </div>
+  <ol class="cards">
+    <li><h3>البطارية</h3><p>مثل مضخة ماء: تدفع الكهرباء. لها طرف موجب <b>+</b> وطرف سالب <b>−</b>.</p></li>
+    <li><h3>الأسلاك</h3><p>هي الطريق. السلك الأحمر من +، والسلك الأسود يرجع إلى −.</p></li>
+    <li><h3>المقاومة</h3><p>تُبطئ التيار قليلًا حتى لا يحترق الـLED. سنحسب قيمتها في التجربة 2.</p></li>
+    <li><h3>الـLED</h3><p>مصباح صغير جدًا. يضيء عندما يمر فيه التيار في الاتجاه الصحيح.</p></li>
+    <li><h3>المفتاح</h3><p>بوابة على الطريق. مغلق = التيار يمر. مفتوح = الطريق مقطوع.</p></li>
+  </ol>
+  <div class="try"><h3>جرّب بنفسك</h3><p>افتح المفتاح: ماذا حدث للنقاط الصفراء؟ ثم أغلقه واقلب الـLED: هل يضيء؟ لماذا؟</p></div>
+  <div class="nav"><span></span><button class="btn" data-go="ohm">التالي: قانون أوم ←</button></div>
+</div></section>
+
+<!-- 2 ohm -->
+<section class="sec" id="sec-ohm" data-k="ohm" data-acc="#dc2626" data-on="#ffffff" data-acc2="#dc2626" hidden><div class="wrap">
+  <h2>قانون أوم مع الـLED</h2>
+  <p class="lead">قانون أوم يربط ثلاثة أشياء: <b>الجهد V</b> (قوة الدفع بالفولت)، <b>التيار I</b> (كمية الكهرباء التي تمر بالأمبير)، و<b>المقاومة R</b> (كم نُضيّق الطريق بالأوم Ω).</p>
+  <div class="formula"><span class="big">V = I × R</span><span>إذن</span><span class="big">I = V ÷ R</span><span>كلما كبرت المقاومة، صغر التيار.</span></div>
+  <div class="lab">
+    <div class="fig" id="f-ohm"><p class="hint">اسحب لتدوير المشهد</p></div>
+    <div class="side">
+      <div class="ctl"><label for="o-r">المقاومة R <output id="o-rv"></output></label>
+        <input type="range" id="o-r" min="0" max="11" step="1" value="5"></div>
+      <div class="row" role="group" aria-label="لون الـLED">
+        <button class="btn" id="o-red" aria-pressed="true">LED أحمر (2 فولت)</button>
+        <button class="btn" id="o-blue" aria-pressed="false">LED أزرق (3 فولت)</button>
+      </div>
+      <div class="read"><small>الجهد الباقي للمقاومة</small><p class="ltr" id="o-v"></p></div>
+      <div class="read"><small>التيار I = V ÷ R</small><p class="big" id="o-i"></p><p class="ltr" id="o-calc"></p>
+        <div class="meter" id="o-m"><i></i><span class="mark" style="left:50%"></span></div>
+        <div class="scale"><span>0</span><span>20 mA الأفضل</span><span>40 mA</span></div></div>
+      <div class="status" id="o-st"></div>
+    </div>
+  </div>
+  <ol class="cards">
+    <li><h3>من أين جاء 3 فولت؟</h3><p>Arduino يعطي 5 فولت. الـLED الأحمر يأخذ دائمًا تقريبًا 2 فولت. الباقي <span class="ltr">5 − 2 = 3</span> فولت تأخذه المقاومة.</p></li>
+    <li><h3>كم تيارًا يحب الـLED؟</h3><p>حوالي 20 مللي أمبير، أي <span class="ltr">0.02 A</span>. أكثر من ذلك يسخن ويحترق، وأقل منه يصبح ضوؤه خافتًا.</p></li>
+    <li><h3>احسبها مثل المهندس</h3><p>للأحمر:</p><p class="eq">R = 3 ÷ 0.02 = 150 Ω</p><p>وللأزرق:</p><p class="eq">R = 2 ÷ 0.02 = 100 Ω</p></li>
+    <li><h3>لماذا نستخدم 220Ω؟</h3><p>نأخذ أقرب قيمة أكبر قليلًا. يصبح التيار حوالي 14 mA: ضوء جميل وآمن.</p></li>
+  </ol>
+  <div class="try"><h3>جرّب بنفسك</h3><p>حرّك المقاومة إلى 10Ω: ماذا يحدث للـLED؟ ثم إلى 2200Ω. ابحث عن القيمة التي تعطي 20 mA بالضبط تقريبًا. ثم غيّر اللون إلى الأزرق وابحث من جديد.</p></div>
+  <div class="nav"><button class="btn" data-go="circuit">→ السابق</button><button class="btn" data-go="ultrasonic">التالي: حساس المسافة ←</button></div>
+</div></section>
+
+<!-- 3 ultrasonic -->
+<section class="sec" id="sec-ultrasonic" data-k="ultrasonic" data-acc="#0d9488" data-on="#ffffff" data-acc2="#0d9488" hidden><div class="wrap">
+  <h2>كيف يقيس حساس الموجات فوق الصوتية المسافة؟</h2>
+  <p class="lead">الحساس <span class="ltr">HC-SR04</span> يعمل مثل الخفاش: يُطلق صوتًا حادًا جدًا لا تسمعه أذننا، ثم ينتظر صداه. كلما طال الانتظار، كان الجدار أبعد.</p>
+  <div class="lab">
+    <div class="fig" id="f-ultrasonic"><p class="hint">الحركة بطيئة جدًا هنا حتى نراها</p></div>
+    <div class="side">
+      <div class="ctl"><label for="u-d">بُعد الجدار <output id="u-dv"></output></label>
+        <input type="range" id="u-d" min="5" max="200" step="1" value="60"></div>
+      <div class="row"><button class="btn main" id="u-go">أرسل صوتًا</button>
+        <label class="chk"><input type="checkbox" id="u-auto" checked> كرّر وحدك</label></div>
+      <div class="read"><small>الوقت (ذهاب + عودة) بالميكروثانية µs</small><p class="big" id="u-t">0 µs</p>
+        <small>الطرف Echo يبقى HIGH طوال هذا الوقت</small>
+        <div class="meter"><i id="u-bar"></i></div></div>
+      <div class="read"><small>المسافة = الوقت × سرعة الصوت ÷ 2</small><p class="ltr" id="u-calc">…</p><p class="big" id="u-res">؟</p></div>
+    </div>
+  </div>
+  <ol class="cards">
+    <li><h3>Trig: ابدأ!</h3><p>Arduino يرسل نبضة قصيرة جدًا (10 ميكروثانية) إلى الطرف <span class="ltr">Trig</span>.</p></li>
+    <li><h3>T يرسل الصوت</h3><p>السمّاعة <b>T</b> تطلق 8 نبضات صوتية سريعة (40 ألف ذبذبة في الثانية).</p></li>
+    <li><h3>الصدى يرجع</h3><p>الصوت يصطدم بالجدار ويرتد. الميكروفون <b>R</b> يسمع الصدى.</p></li>
+    <li><h3>Echo: كم استغرق؟</h3><p>الطرف <span class="ltr">Echo</span> يخبر Arduino بالوقت كله بالميكروثانية (جزء من مليون من الثانية).</p></li>
+    <li><h3>لماذا نقسم على 2؟</h3><p>لأن الصوت <b>ذهب وعاد</b>. المسافة إلى الجدار هي نصف الطريق فقط.</p></li>
+  </ol>
+  <div class="try"><h3>الرقم السحري 0.0343</h3><p>الصوت يقطع 343 مترًا في الثانية، أي <span class="ltr">0.0343</span> سنتيمتر في الميكروثانية. لذلك نكتب في الكود: <code>distance = duration * 0.0343 / 2;</code></p></div>
+  <div class="nav"><button class="btn" data-go="ohm">→ السابق</button><button class="btn" data-go="servo">التالي: السيرفو ←</button></div>
+</div></section>
+
+<!-- 4 servo -->
+<section class="sec" id="sec-servo" data-k="servo" data-acc="#2563eb" data-on="#ffffff" data-acc2="#2563eb" hidden><div class="wrap">
+  <h2>كيف يعمل محرك السيرفو؟</h2>
+  <p class="lead">السيرفو محرك ذكي. لا يدور بلا توقف مثل المروحة، بل يذهب إلى <b>زاوية</b> نختارها من 0 إلى 180 درجة ويبقى ثابتًا عندها.</p>
+  <div class="lab">
+    <div class="fig" id="f-servo"><p class="hint">اسحب لتدوير المشهد</p></div>
+    <div class="side">
+      <div class="ctl"><label for="s-p">طول النبضة <output id="s-pv"></output></label>
+        <input type="range" id="s-p" min="1" max="2" step="0.01" value="1.5"></div>
+      <div class="row"><button class="btn" data-pw="1">0°</button><button class="btn" data-pw="1.5">90°</button><button class="btn" data-pw="2">180°</button></div>
+      <label class="chk"><input type="checkbox" id="s-in" checked> انظر إلى داخل السيرفو</label>
+      <div class="read"><small>الإشارة من Arduino: نبضة كل 20 مللي ثانية</small><svg class="sig" id="s-sig" aria-label="شكل الإشارة"></svg></div>
+      <div class="read"><p>المطلوب: <b class="ltr" id="s-tg"></b> · الآن: <b class="ltr" id="s-cu"></b></p></div>
+      <div class="status" id="s-st"></div>
+    </div>
+  </div>
+  <ol class="cards">
+    <li><h3>ثلاثة أسلاك</h3><p><b>بني</b> = GND، <b>أحمر</b> = 5V، <b>برتقالي</b> = الإشارة من Arduino.</p></li>
+    <li><h3>طول النبضة = الزاوية</h3><p><span class="ltr">1 ms → 0°</span>، <span class="ltr">1.5 ms → 90°</span>، <span class="ltr">2 ms → 180°</span>. النبضة تتكرر كل 20 مللي ثانية.</p></li>
+    <li><h3>محرك وتروس</h3><p>بداخله محرك صغير سريع جدًا. التروس تجعل الحركة أبطأ لكن أقوى بكثير.</p></li>
+    <li><h3>من يعرف الزاوية؟</h3><p>مقاومة متغيرة متصلة بالمحور تدور معه، فتعرف الزاوية الآن.</p></li>
+    <li><h3>الدماغ الصغير</h3><p>يقارن: المطلوب و الآن. إذا اختلفا يدير المحرك، وإذا تساويا يتوقف. هذا اسمه <b>التغذية الراجعة</b>.</p></li>
+  </ol>
+  <div class="try"><h3>في الكود</h3><p>لا نصنع النبضة بأيدينا. المكتبة تفعل ذلك: <code>myServo.write(90);</code> تعني «اذهب إلى 90 درجة». ملاحظة: بعض السيرفوهات مثل SG90 تستخدم من 0.5 إلى 2.5 مللي ثانية، والفكرة نفسها.</p></div>
+  <div class="nav"><button class="btn" data-go="ultrasonic">→ السابق</button><span></span></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">YourCoach · دروس Arduino للصغار. الأرقام تقريبية لتسهيل الفهم.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ok=typeof THREE!=='undefined'&&THREE.OrbitControls;
+const D2R=Math.PI/180;
+const stages={};let cur=null;
+
+/* ---------- helpers ---------- */
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.05},o||{}));
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function rod(a,b,r,m){const d=V().subVectors(b,a),L=d.length();const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),m);
+  me.position.copy(a).addScaledVector(d,.5);me.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return me}
+function ball(p,r,m){const s=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);s.position.copy(p);return s}
+function label(text,size,bg,fg){
+  const c=document.createElement('canvas'),x=c.getContext('2d'),t=new THREE.CanvasTexture(c);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=20;size=size||.42;
+  sp.set=s=>{const f='800 54px "Baloo Bhaijaan 2", Cairo, sans-serif';x.font=f;const w=Math.ceil(x.measureText(s).width)+44;
+    c.width=w;c.height=84;x.font=f;x.fillStyle=bg||'rgba(255,255,255,.94)';const r=26;
+    x.beginPath();x.moveTo(r,0);x.lineTo(w-r,0);x.quadraticCurveTo(w,0,w,r);x.lineTo(w,84-r);x.quadraticCurveTo(w,84,w-r,84);x.lineTo(r,84);x.quadraticCurveTo(0,84,0,84-r);x.lineTo(0,r);x.quadraticCurveTo(0,0,r,0);x.fill();
+    x.fillStyle=fg||'#17202a';x.textAlign='center';x.textBaseline='middle';x.direction=/[\u0600-\u06FF]/.test(s)?'rtl':'ltr';x.fillText(s,w/2,45);
+    t.needsUpdate=true;sp.scale.set(size*w/84,size,1)};
+  sp.set(text);return sp}
+let glowTex;
+function glow(color){if(!glowTex){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.fillRect(0,0,128,128);glowTex=new THREE.CanvasTexture(c)}
+  return new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}))}
+function stage(el,cam,target,dist){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.prepend(r.domElement);
+  const scene=new THREE.Scene(),c=new THREE.PerspectiveCamera(38,1,.1,200);c.position.set(...cam);
+  const ctl=new THREE.OrbitControls(c,r.domElement);ctl.target.set(...target);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;
+  ctl.maxPolarAngle=Math.PI*.48;ctl.update();
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.85));
+  const d=new THREE.DirectionalLight(0xffffff,.75);d.position.set(4,9,6);scene.add(d);
+  const S={r,scene,cam:c,ctl,el,update:null,size(){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;
+    const hf=Math.atan(Math.tan(c.fov*D2R/2)*c.aspect),need=(dist||1)/2/Math.tan(hf)*1.08;
+    c.position.sub(ctl.target).setLength(Math.max(S.base,need)).add(ctl.target);c.updateProjectionMatrix()}};
+  S.base=V(...cam).distanceTo(V(...target));
+  new ResizeObserver(()=>S.size()).observe(el);return S}
+/* polyline path for moving current */
+function path(pts){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+pts[i].distanceTo(pts[i-1]));const tot=L[L.length-1];
+  return{tot,at(u,o){const s=(((u%1)+1)%1)*tot;let i=1;while(i<L.length-1&&L[i]<s)i++;o.lerpVectors(pts[i-1],pts[i],(s-L[i-1])/((L[i]-L[i-1])||1));return i-1}}}
+const BANDS=[0x111111,0x7a4a1c,0xd1312b,0xff8a00,0xffd400,0x22a34a,0x2563eb,0x8b3fd9,0x8a8f96,0xffffff];
+
+/* ---------- a circuit on a board (used by 1 and 2) ---------- */
+function circuit(S,o){
+  const g=new THREE.Group();S.scene.add(g);const h=.22;
+  const board=new THREE.Mesh(new THREE.BoxGeometry(9,.2,6.6),M(0xf3f5f7));board.position.y=-.1;g.add(board);
+  const pts=[V(-3,h,-1),V(-3,h,-2.2),V(-.75,h,-2.2),V(.75,h,-2.2),V(3,h,-2.2),V(3,h,-.32),V(3,1.05,-.32),V(3,1.05,.32),V(3,h,.32),V(3,h,2.2),V(.55,h,2.2),V(-.55,h,2.2),V(-3,h,2.2),V(-3,h,1),V(-3,h,-1)];
+  const kind=['w','w','res','w','w','leg','led','leg','w','w',o.sw?'sw':'w','w','w','src'];
+  const red=M(0xe23b3b),blk=M(0x2a2f36),metal=M(0xc8ccd2,{metalness:.7,roughness:.3});
+  kind.forEach((k,i)=>{const m=i<5?red:blk;if(k==='w'){g.add(rod(pts[i],pts[i+1],.07,m));g.add(ball(pts[i],.07,m));g.add(ball(pts[i+1],.07,m))}
+    if(k==='leg')g.add(rod(pts[i],pts[i+1],.03,metal))});
+  // resistor
+  const res=new THREE.Group();res.position.set(0,h,-2.2);g.add(res);
+  const rb=new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,1.1,20),M(0xe6c79a));rb.rotation.z=Math.PI/2;res.add(rb);
+  res.add(rod(V(-.75,0,0),V(-.5,0,0),.03,metal));res.add(rod(V(.5,0,0),V(.75,0,0),.03,metal));
+  const bands=[-.3,-.12,.06,.32].map((x,i)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.215,.215,.08,20),M(i===3?0xc9a227:0x111111,i===3?{metalness:.6}:{}));b.rotation.z=Math.PI/2;b.position.x=x;res.add(b);return b});
+  const setR=R=>{const e=Math.floor(Math.log10(R))-1,d=Math.round(R/10**e);[Math.floor(d/10),d%10,e+1].forEach((v,i)=>bands[i].material.color.setHex(BANDS[v]))};
+  const rl=label('المقاومة 220Ω',.38);rl.position.set(0,1.05,-2.2);g.add(rl);
+  // LED
+  const led=new THREE.Group();led.position.set(3,1.05,0);g.add(led);
+  const lm=M(o.color,{transparent:true,opacity:.82,emissive:o.color,emissiveIntensity:0,roughness:.2});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.46,.46,.1,28),lm);base.position.y=.05;led.add(base);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.55,28),lm);body.position.y=.37;led.add(body);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(.38,28,14,0,Math.PI*2,0,Math.PI/2),lm);dome.position.y=.64;led.add(dome);
+  const plus=label('+',.36);plus.position.set(0,-.35,-.62);led.add(plus);
+  const gl=glow(o.color);gl.position.y=.55;led.add(gl);
+  const pl=new THREE.PointLight(o.color,0,6);pl.position.y=.6;led.add(pl);
+  const ll=label('LED',.4);ll.position.set(3,2.35,0);g.add(ll);
+  const smoke=[...Array(6)].map((_,j)=>{const s=ball(V(0,1,0),.18,new THREE.MeshBasicMaterial({color:0x888888,transparent:true,opacity:0,depthWrite:false}));s.u=j/6;s.id=j*2;led.add(s);return s});
+  // source
+  if(o.src==='battery'){const bat=new THREE.Group();bat.position.set(-3,.5,0);g.add(bat);
+    const b1=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.7,28),M(0x2b59c3));b1.rotation.x=Math.PI/2;b1.position.z=.2;bat.add(b1);
+    const b2=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.5,28),M(0xf2b705));b2.rotation.x=Math.PI/2;b2.position.z=-.85;bat.add(b2);
+    const b3=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.18,16),metal);b3.rotation.x=Math.PI/2;b3.position.z=-1.18;bat.add(b3);
+    const a=label('+',.5,'#e23b3b','#fff');a.position.set(-3,1.35,-1);g.add(a);const c=label('−',.5,'#2a2f36','#fff');c.position.set(-3,1.35,1);g.add(c);
+    const n=label('البطارية',.42);n.position.set(-3,2.1,0);g.add(n)}
+  else{const ar=new THREE.Mesh(new THREE.BoxGeometry(1.7,.22,3),M(0x00878f));ar.position.set(-3.5,.12,0);g.add(ar);
+    [[-1,'5V','#e23b3b'],[1,'GND','#2a2f36']].forEach(([z,t,c])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.35,.35,.35),M(0x222222));p.position.set(-3,.35,z);g.add(p);
+      const l=label(t,.4,c,'#fff');l.position.set(-3,1,z);g.add(l)});
+    const n=label('Arduino',.45);n.position.set(-3.5,1.9,0);g.add(n)}
+  // switch
+  let lever=null;if(o.sw){[-.55,.55].forEach(x=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.2,16),metal);p.position.set(x,h,2.2);g.add(p)});
+    lever=new THREE.Group();lever.position.set(-.55,h+.12,2.2);g.add(lever);
+    const lv=new THREE.Mesh(new THREE.BoxGeometry(1.15,.08,.16),M(0x555b63,{metalness:.6}));lv.position.x=.57;lever.add(lv);
+    const kn=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),M(0xe23b3b));kn.position.x=1.1;lever.add(kn);
+    const sl=label('المفتاح',.4);sl.position.set(0,1.35,2.2);g.add(sl)}
+  // current dots
+  const P=path(pts),N=Math.round(P.tot/.4),dm=new THREE.MeshBasicMaterial({color:0xffd21f});
+  const dots=[...Array(N)].map(()=>{const d=ball(V(),.09,dm);g.add(d);return d});
+  let ph=0;
+  return{led,setR,rl,plus,lever,
+    step(dt,speed,b,hot){ph+=dt*speed/P.tot;dots.forEach((d,i)=>{const k=P.at(ph+i/N,d.position);d.visible=kind[k]!=='src'});
+      if(hot>0&&Math.random()<hot*.6)b*=.4+Math.random()*.6;
+      lm.emissiveIntensity=b*1.3;gl.material.opacity=Math.min(b,1)*.95;gl.scale.setScalar(.3+b*2.4);pl.intensity=b*2.2;
+      smoke.forEach(s=>{s.u=(s.u+dt*.45)%1;s.position.set(Math.sin(s.u*9+s.id)*.15,1+s.u*1.6,Math.cos(s.u*7)*.15);s.scale.setScalar(.6+s.u*1.6);s.material.opacity=hot>0?(1-s.u)*.5*Math.min(1,hot):0})}}
+}
+
+/* ---------- 1. simple circuit ---------- */
+function initCircuit(){
+  const S=stage($('#f-circuit'),[1.5,7.2,9],[0,.4,0],9.5);const C=circuit(S,{src:'battery',sw:true,color:0xff2d2d});
+  let closed=true,flipped=false,lev=0;
+  const ui=()=>{$('#c-sw').textContent=closed?'افتح المفتاح':'أغلق المفتاح';$('#c-flip').setAttribute('aria-pressed',flipped);
+    const st=$('#c-st');
+    if(!closed){st.textContent='المفتاح مفتوح: الطريق مقطوع، فلا يمشي التيار والـLED مطفأ.';st.style.setProperty('--st','#9aa6b2')}
+    else if(flipped){st.textContent='الـLED مقلوب: لا يسمح بمرور التيار في هذا الاتجاه، فلا ضوء.';st.style.setProperty('--st','#dc2626')}
+    else{st.textContent='الدائرة مغلقة: التيار يمشي في الحلقة كلها، والـLED يضيء.';st.style.setProperty('--st','#16a34a')}};
+  $('#c-sw').onclick=()=>{closed=!closed;ui()};$('#c-flip').onclick=()=>{flipped=!flipped;ui()};ui();
+  S.update=dt=>{const on=closed&&!flipped;lev+=((closed?0:.65)-lev)*Math.min(1,dt*10);C.lever.rotation.z=lev;
+    C.led.rotation.y+=((flipped?Math.PI:0)-C.led.rotation.y)*Math.min(1,dt*8);C.step(dt,on?1.4:0,on?1:0,0)};
+  return S}
+
+/* ---------- 2. Ohm's law ---------- */
+function initOhm(){
+  const S=stage($('#f-ohm'),[1.5,7.2,9],[-.3,.4,0],10.4);
+  const RS=[10,22,47,68,100,150,220,330,470,680,1000,2200];
+  const mk=c=>{const C=circuit(S,{src:'arduino',sw:false,color:c});return C};
+  // build both LEDs' circuits once, toggle which group shows
+  const red=mk(0xff2d2d),blue=mk(0x2f7bff);
+  const grp=[red,blue].map(C=>C.led.parent);
+  let vf=2,R=150,cur=red;
+  const vr=label('3V',.42,'#17202a','#fff');vr.position.set(0,1.75,-2.2);S.scene.add(vr);
+  const vl=label('2V',.42,'#17202a','#fff');vl.position.set(4.1,1.6,0);S.scene.add(vl);
+  const fmt=x=>(+x.toFixed(x<.1?4:3)).toString();
+  const ui=()=>{R=RS[+$('#o-r').value];const I=(5-vf)/R,mA=I*1000;
+    grp[0].visible=vf===2;grp[1].visible=vf===3;cur=vf===2?red:blue;cur.setR(R);cur.rl.set('المقاومة '+R+'Ω');
+    vr.set((5-vf)+'V');vl.set(vf+'V');
+    $('#o-rv').textContent=R+' Ω';$('#o-v').textContent='5V − '+vf+'V = '+(5-vf)+'V';
+    $('#o-i').textContent=(mA<10?mA.toFixed(1):Math.round(mA))+' mA';
+    $('#o-calc').textContent='I = '+(5-vf)+' ÷ '+R+' = '+fmt(I)+' A';
+    $('#o-m i').style.width=Math.min(100,mA/40*100)+'%';
+    const st=$('#o-st');let t,c;
+    if(mA>30){t='خطر! التيار كبير جدًا، الـLED يسخن وقد يحترق. كبّر المقاومة.';c='#dc2626'}
+    else if(mA>=15){t='ممتاز! تيار مناسب، ضوء قوي وآمن.';c='#16a34a'}
+    else if(mA>=5){t='آمن، لكن الضوء أخف قليلًا.';c='#c27c00'}
+    else{t='التيار صغير جدًا، الضوء خافت. صغّر المقاومة.';c='#9aa6b2'}
+    st.textContent=t;st.style.setProperty('--st',c);$('#o-m i').style.background=c;
+    S.I=I};
+  $('#o-r').oninput=ui;
+  const pick=v=>{vf=v;$('#o-red').setAttribute('aria-pressed',v===2);$('#o-blue').setAttribute('aria-pressed',v===3);ui()};
+  $('#o-red').onclick=()=>pick(2);$('#o-blue').onclick=()=>pick(3);ui();
+  S.update=dt=>{const k=S.I/.02;cur.step(dt,1.4*Math.min(k,3),Math.min(k,1.7)*(k<.15?k/.15*.6+.4:1),k>1.5?(k-1.5):0)};
+  return S}
+
+/* ---------- 3. ultrasonic ---------- */
+function initUltra(){
+  const S=stage($('#f-ultrasonic'),[4.6,4.6,10.5],[4.6,.5,0],12.2);const sc=S.scene,K=.05,F=.55,Y=1.1,VIS=5;
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(14,.2,6),M(0xf3f5f7));fl.position.set(5.5,-.1,0);sc.add(fl);
+  // sensor
+  const pcb=new THREE.Mesh(new THREE.BoxGeometry(.12,1.2,2.5),M(0x2c6fc0));pcb.position.set(0,Y,0);sc.add(pcb);
+  const st=new THREE.Mesh(new THREE.BoxGeometry(.6,Y-.6,.6),M(0x9aa6b2));st.position.set(-.1,(Y-.6)/2,0);sc.add(st);
+  [[-.65,'T يرسل'],[.65,'R يسمع']].forEach(([z,t])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.45,28),M(0xd9dee4,{metalness:.6,roughness:.35}));c.rotation.z=-Math.PI/2;c.position.set(.28,Y,z);sc.add(c);
+    const m=new THREE.Mesh(new THREE.CircleGeometry(.32,28),M(0x4a525c));m.rotation.y=Math.PI/2;m.position.set(.51,Y,z);sc.add(m);
+    const l=label(t,.38);l.position.set(.3,Y+1,z*1.5);sc.add(l)});
+  const sl=label('HC-SR04',.4,'#2c6fc0','#fff');sl.position.set(-.2,Y+1.85,0);sc.add(sl);
+  // wall
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(.4,3,4.6),M(0xc65a3a,{roughness:.9}));wall.position.y=1.5;sc.add(wall);
+  const wl=label('جدار',.42);sc.add(wl);
+  // ruler
+  for(let cm=0;cm<=200;cm+=10){const t=new THREE.Mesh(new THREE.BoxGeometry(.04,.02,cm%50?.25:.5),M(0x4a5868));t.position.set(F+cm*K,.01,2.6);sc.add(t);
+    if(cm%50===0){const l=label(cm+' cm',.28);l.position.set(F+cm*K,.3,2.6);sc.add(l)}}
+  const dl=label('',.4,'#0d9488','#fff');sc.add(dl);
+  const arrow=new THREE.Mesh(new THREE.BoxGeometry(1,.04,.06),M(0x0d9488));sc.add(arrow);
+  // waves
+  const arcs=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:0xff8a00,transparent:true,side:THREE.DoubleSide}));m.visible=false;sc.add(m);return m});
+  const arcGeo=r=>{const a=Math.PI/2.6,g=new THREE.TorusGeometry(r,.055,6,40,a);g.rotateZ(-a/2);g.rotateX(Math.PI/2);return g};
+  let d=60,Dv=0,t=0,ph='idle',wait=.4,Treal=0;
+  const ui=()=>{d=+$('#u-d').value;$('#u-dv').textContent=d+' cm';const wx=F+d*K;wall.position.x=wx+.2;wl.position.set(wx+.2,3.4,0);
+    arrow.scale.x=d*K;arrow.position.set(F+d*K/2,.05,-1.9);dl.set(d+' cm');dl.position.set(F+d*K/2,.45,-1.9);Dv=d*K;Treal=2*d/.0343};
+  $('#u-d').oninput=()=>{ui();ph='idle';wait=.5;arcs.forEach(a=>a.visible=false)};
+  const fire=()=>{ph='go';t=0;$('#u-calc').textContent='…';$('#u-res').textContent='؟'};
+  $('#u-go').onclick=fire;ui();
+  const show=(us,done)=>{$('#u-t').textContent=Math.round(us).toLocaleString('en')+' µs';$('#u-bar').style.width=Math.min(100,us/11700*100)+'%';
+    if(done){$('#u-calc').textContent=Math.round(us)+' × 0.0343 ÷ 2';$('#u-res').textContent='= '+(us*.0343/2).toFixed(1)+' cm'}};
+  S.update=dt=>{
+    if(ph==='idle'){if($('#u-auto').checked&&(wait-=dt)<0)fire();return}
+    if(ph==='done'){if((wait-=dt)<0)ph='idle';return}
+    t+=dt*VIS;const tot=2*Dv;
+    arcs.forEach((a,i)=>{const s=t-i*.28;a.visible=s>0&&s<tot;if(!a.visible)return;a.geometry.dispose();
+      if(s<Dv){a.geometry=arcGeo(s);a.position.set(F,Y,-.65);a.rotation.y=0;a.material.color.setHex(0xff8a00)}
+      else{a.geometry=arcGeo(s-Dv+.01);a.position.set(F+Dv,Y,0);a.rotation.y=Math.PI;a.material.color.setHex(0x10b981)}
+      a.material.opacity=.95-.5*(s/tot)});
+    const done=t>=tot;show(Math.min(t/tot,1)*Treal,done);
+    if(done){ph='done';wait=1.6;arcs.forEach(a=>a.visible=false)}};
+  return S}
+
+/* ---------- 4. servo ---------- */
+function initServo(){
+  const S=stage($('#f-servo'),[1.6,4.6,7.4],[.2,.85,.3],6.6);const sc=S.scene;
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(9,.2,6),M(0xf3f5f7));fl.position.set(0,-.1,0);sc.add(fl);
+  const shell=M(0x2b59c3,{transparent:true,opacity:1});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.2,1.3),shell);body.position.set(.5,1.1,0);sc.add(body);
+  const ears=new THREE.Mesh(new THREE.BoxGeometry(3.6,.12,1.3),shell);ears.position.set(.5,1.65,0);sc.add(ears);
+  const metal=M(0xc8ccd2,{metalness:.7,roughness:.3}),white=M(0xffffff);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.35,16),white);shaft.position.set(0,2.35,0);sc.add(shaft);
+  const horn=new THREE.Group();horn.position.set(0,2.55,0);sc.add(horn);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.14,24),white);horn.add(hub);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(1.5,.12,.34),white);arm.position.x=.75;horn.add(arm);
+  const tip=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.12,20),white);tip.position.x=1.5;horn.add(tip);
+  // protractor (0° = +x, 90° toward viewer, 180° = -x)
+  const pr=new THREE.Mesh(new THREE.RingGeometry(1.75,1.9,60,1,0,Math.PI),new THREE.MeshBasicMaterial({color:0x2563eb,side:THREE.DoubleSide,transparent:true,opacity:.55}));
+  pr.rotation.x=Math.PI/2;pr.position.y=2.5;sc.add(pr);
+  [0,90,180].forEach(a=>{const l=label(a+'°',.34);l.position.set(Math.cos(a*D2R)*2.25,2.6,Math.sin(a*D2R)*2.25);sc.add(l)});
+  const goal=new THREE.Mesh(new THREE.ConeGeometry(.13,.34,16),M(0xdc2626));goal.rotation.x=Math.PI;sc.add(goal);
+  // insides
+  const ins=new THREE.Group();sc.add(ins);
+  function gear(r,n,y,th,col){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(r,r,th,32),M(col)));
+    for(let i=0;i<n;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(.09,th,.09),M(col));const a=i/n*Math.PI*2;t.position.set(Math.cos(a)*(r+.03),0,Math.sin(a)*(r+.03));t.rotation.y=-a;g.add(t)}
+    g.position.y=y;return g}
+  const motor=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,1.2,24),metal);motor.position.set(1.25,.85,0);ins.add(motor);
+  const pin=gear(.14,8,1.6,.16,0xd9a400);pin.position.x=1.25;ins.add(pin);
+  const g1=gear(.5,24,1.62,.1,0xf2f2f2);g1.position.x=.65;g1.position.z=.1;ins.add(g1);
+  const g1s=gear(.15,8,1.78,.14,0xf2f2f2);g1s.position.x=.65;g1s.position.z=.1;ins.add(g1s);
+  const out=gear(.52,26,1.85,.12,0xf2f2f2);out.position.x=0;ins.add(out);
+  const pot=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.45,20),M(0x333a42));pot.position.set(0,1.15,0);ins.add(pot);
+  const potS=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.6,8),metal);potS.position.set(0,1.55,0);ins.add(potS);
+  const pcb=new THREE.Mesh(new THREE.BoxGeometry(.9,.08,.9),M(0x1f7a3a));pcb.position.set(-.3,.3,0);ins.add(pcb);
+  const chip=new THREE.Mesh(new THREE.BoxGeometry(.45,.1,.4),M(0x111111));chip.position.set(-.35,.38,0);ins.add(chip);
+  const labs=[['محرك',1.95,.55,.95],['تروس',1.3,2.15,-.8],['مقاومة متغيرة',-1.7,1.5,.5],['الدماغ',-.4,.25,1.15]].map(([t,x,y,z])=>{const l=label(t,.33);l.position.set(x,y,z);ins.add(l);return l});
+  // wires
+  [[0x7b4a12,-.2],[0xe23b3b,0],[0xff8a00,.2]].forEach(([c,z])=>sc.add(rod(V(-.8,.35,z),V(-2.8,.35,z),.07,M(c))));
+  const wl=label('3 أسلاك',.36);wl.position.set(-3.1,.85,0);sc.add(wl);
+  let target=90,curA=90,lastShown='';
+  const ui=()=>{const p=+$('#s-p').value;target=(p-1)*180;$('#s-pv').textContent=p.toFixed(2)+' ms';$('#s-tg').textContent=Math.round(target)+'°';drawSig()};
+  const inside=()=>{const v=$('#s-in').checked;ins.visible=v;shell.opacity=v?.22:1;shell.depthWrite=!v;shell.needsUpdate=true};
+  $('#s-p').oninput=ui;$('#s-in').onchange=inside;
+  $$('[data-pw]').forEach(b=>b.onclick=()=>{$('#s-p').value=b.dataset.pw;ui()});
+  const sig=$('#s-sig');
+  function drawSig(){const W=sig.clientWidth,H=sig.clientHeight;if(!W)return;const p=+$('#s-p').value,ms=W/22,lo=H-26,hi=34;
+    const x=v=>8+v*(W-16)/22;
+    const dpath=`M${x(0)},${lo} L${x(0)},${hi} L${x(p)},${hi} L${x(p)},${lo} L${x(20)},${lo} L${x(20)},${hi} L${x(20+p)},${hi} L${x(20+p)},${lo} L${x(22)},${lo}`;
+    sig.innerHTML=`<path d="${dpath}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+      <text x="${x(p/2)}" y="${hi-10}" text-anchor="start" font-size="14" font-weight="800" fill="currentColor">${p.toFixed(2)} ms</text>
+      <line x1="${x(0)}" y1="${H-8}" x2="${x(20)}" y2="${H-8}" stroke="currentColor" stroke-opacity=".5"/>
+      <text x="${x(10)}" y="${H-12}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">20 ms</text>`}
+  new ResizeObserver(drawSig).observe(sig);
+  ui();inside();
+  S.update=dt=>{const diff=target-curA,stepA=Math.sign(diff)*Math.min(Math.abs(diff),100*dt);curA+=stepA;
+    horn.rotation.y=-curA*D2R;out.rotation.y=-curA*D2R;potS.rotation.y=-curA*D2R;g1.rotation.y=g1s.rotation.y=curA*D2R*3.5;pin.rotation.y=-curA*D2R*12;
+    goal.position.set(Math.cos(target*D2R)*1.82,2.85,Math.sin(target*D2R)*1.82);
+    const s=Math.abs(diff)<.5?'stop':diff>0?'p':'n';const a=Math.round(curA)+'°';
+    if(a+s!==lastShown){lastShown=a+s;$('#s-cu').textContent=a;const st=$('#s-st');
+      if(s==='stop'){st.textContent='وصلنا! المطلوب = الآن، فالدماغ أوقف المحرك.';st.style.setProperty('--st','#16a34a')}
+      else{st.textContent='الدماغ يرى فرقًا، فيدير المحرك '+(s==='p'?'إلى الأمام':'إلى الخلف')+' حتى تتساوى الزاويتان.';st.style.setProperty('--st','#c27c00')}}};
+  return S}
+
+/* ---------- tabs + render loop ---------- */
+const inits={circuit:initCircuit,ohm:initOhm,ultrasonic:initUltra,servo:initServo};
+function show(id){if(!inits[id])id='circuit';
+  $$('.sec').forEach(s=>s.hidden=s.dataset.k!==id);const sec=$('#sec-'+id);
+  const rs=document.documentElement.style;rs.setProperty('--acc',sec.dataset.acc);rs.setProperty('--on',sec.dataset.on);rs.setProperty('--acc2',sec.dataset.acc2);
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===id));
+  if(!ok){const f=sec.querySelector('.fig');if(!f.querySelector('.err')){const e=document.createElement('div');e.className='err';e.textContent='لم يتم تحميل مكتبة الرسم ثلاثي الأبعاد. تأكد من الاتصال بالإنترنت ثم أعد تحميل الصفحة.';f.append(e)}cur=null;return}
+  if(!stages[id])stages[id]=inits[id]();cur=stages[id];requestAnimationFrame(()=>cur&&cur.size())}
+$$('[data-go]').forEach(b=>b.onclick=()=>{if(location.hash!=='#'+b.dataset.go)location.hash=b.dataset.go;else show(b.dataset.go);
+  if(!b.closest('.tabs'))document.querySelector('.top').scrollIntoView({behavior:'smooth'})});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let last=performance.now();
+function loop(t){const dt=Math.min((t-last)/1000,.05);last=t;
+  if(cur&&!document.hidden){cur.update&&cur.update(dt);cur.ctl.update();cur.r.render(cur.scene,cur.cam)}requestAnimationFrame(loop)}
+const start=()=>{show(location.hash.slice(1));requestAnimationFrame(loop)};
+(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('800 40px "Baloo Bhaijaan 2"'),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(start,start);
+}
+</script>
+</body></html>
