@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project 5: Heat alarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--acc:#dc2626;--on:#fff">
+<header class="top">
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">← All projects</a><span>Project 5 of 6</span></nav>
+    <h1>Heat alarm</h1>
+    <p class="lead">The temperature sensor checks how warm it is. Too hot? The buzzer beeps!</p>
+    <p class="chips"><span>You change:</span><code>HOT_LIMIT</code><code>BEEP_TONE</code></p>
+  </div>
+</header>
+<main>
+<section class="band"><div class="wrap">
+  <h2><span class="step">1</span> Build it</h2>
+  <figure class="dia"><svg viewBox="0 0 800 425" role="img" aria-label="Wiring diagram"><defs><pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.2" fill="#9aa3ad"/></pattern></defs><rect x="100" y="367" width="690" height="16" rx="8" fill="#ffe1e1" stroke="#e23b3b" stroke-width="2"/><text x="92" y="380" class="rl" fill="#e23b3b" text-anchor="end">+ 5V</text><rect x="100" y="397" width="690" height="16" rx="8" fill="#dfe8ff" stroke="#3a6ee8" stroke-width="2"/><text x="92" y="410" class="rl" fill="#3a6ee8" text-anchor="end">− GND</text><rect x="20" y="50" width="400" height="280" rx="14" class="pcb"/><rect x="4" y="96" width="66" height="54" rx="4" fill="#c9ced6" stroke="#8b939e" stroke-width="2"/><rect x="10" y="106" width="20" height="34" rx="2" fill="#9aa2ad"/><rect x="4" y="236" width="58" height="52" rx="6" fill="#1c1c1c"/><circle cx="34" cy="262" r="10" fill="#3a3a3a"/><rect x="210" y="196" width="170" height="36" rx="3" fill="#1b1b1b"/><rect x="214" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="214" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="226" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="226" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="238" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="238" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="250" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="250" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="262" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="262" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="274" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="274" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="286" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="286" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="298" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="298" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="310" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="310" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="322" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="322" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="334" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="334" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="346" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="346" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="358" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="358" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="370" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="370" y="232" width="5" height="6" fill="#bfc5cc"/><text x="120" y="190" class="uno">UNO</text><circle cx="92" cy="200" r="9" fill="#e8e8e8" stroke="#999"/><text x="92" y="228" class="pl" text-anchor="middle">reset</text><rect x="97" y="68" width="302" height="24" rx="3" fill="#1b1b1b"/><rect x="103" y="298" width="296" height="24" rx="3" fill="#1b1b1b"/><rect x="105" y="75" width="10" height="10" fill="#555"/><text x="107" y="110" class="pl sm2" text-anchor="middle">GND</text><rect x="127" y="75" width="10" height="10" fill="#555"/><text x="132" y="110" class="pl" text-anchor="middle">13</text><rect x="149" y="75" width="10" height="10" fill="#555"/><text x="154" y="110" class="pl" text-anchor="middle">12</text><rect x="171" y="75" width="10" height="10" fill="#555"/><text x="176" y="110" class="pl" text-anchor="middle">11</text><rect x="193" y="75" width="10" height="10" fill="#555"/><text x="198" y="110" class="pl" text-anchor="middle">10</text><rect x="215" y="75" width="10" height="10" fill="#555"/><text x="220" y="110" class="pl" text-anchor="middle">9</text><rect x="237" y="75" width="10" height="10" fill="#555"/><text x="242" y="110" class="pl" text-anchor="middle">8</text><rect x="271" y="75" width="10" height="10" fill="#555"/><text x="276" y="110" class="pl" text-anchor="middle">7</text><rect x="293" y="75" width="10" height="10" fill="#555"/><text x="298" y="110" class="pl" text-anchor="middle">6</text><rect x="315" y="75" width="10" height="10" fill="#555"/><text x="320" y="110" class="pl" text-anchor="middle">5</text><rect x="337" y="75" width="10" height="10" fill="#555"/><text x="342" y="110" class="pl" text-anchor="middle">4</text><rect x="359" y="75" width="10" height="10" fill="#555"/><text x="364" y="110" class="pl" text-anchor="middle">3</text><rect x="381" y="75" width="10" height="10" fill="#555"/><text x="386" y="110" class="pl" text-anchor="middle">2</text><text x="331" y="130" class="pl" text-anchor="middle" opacity=".8">DIGITAL pins</text><rect x="111" y="305" width="10" height="10" fill="#555"/><text x="116" y="292" class="pl sm2" text-anchor="middle">3V3</text><rect x="135" y="305" width="10" height="10" fill="#555"/><text x="140" y="292" class="pl sm2" text-anchor="middle">5V</text><rect x="159" y="305" width="10" height="10" fill="#555"/><text x="164" y="292" class="pl sm2" text-anchor="middle">GND</text><rect x="183" y="305" width="10" height="10" fill="#555"/><text x="188" y="292" class="pl sm2" text-anchor="middle">GND</text><rect x="207" y="305" width="10" height="10" fill="#555"/><text x="212" y="292" class="pl sm2" text-anchor="middle">Vin</text><rect x="261" y="305" width="10" height="10" fill="#555"/><text x="266" y="292" class="pl sm2" text-anchor="middle">A0</text><rect x="285" y="305" width="10" height="10" fill="#555"/><text x="290" y="292" class="pl sm2" text-anchor="middle">A1</text><rect x="309" y="305" width="10" height="10" fill="#555"/><text x="314" y="292" class="pl sm2" text-anchor="middle">A2</text><rect x="333" y="305" width="10" height="10" fill="#555"/><text x="338" y="292" class="pl sm2" text-anchor="middle">A3</text><rect x="357" y="305" width="10" height="10" fill="#555"/><text x="362" y="292" class="pl sm2" text-anchor="middle">A4</text><rect x="381" y="305" width="10" height="10" fill="#555"/><text x="386" y="292" class="pl sm2" text-anchor="middle">A5</text><text x="326" y="270" class="pl" text-anchor="middle" opacity=".8">ANALOG</text><text x="164" y="270" class="pl" text-anchor="middle" opacity=".8">POWER</text><circle cx="242" cy="80" r="10" class="use"/><circle cx="386" cy="80" r="10" class="use"/><circle cx="164" cy="310" r="10" class="use"/><circle cx="140" cy="310" r="10" class="use"/><text x="520" y="138" class="lbl" text-anchor="middle">Buzzer</text><line x1="510" y1="200" x2="510" y2="250" class="leg"/><line x1="530" y1="200" x2="530" y2="250" class="leg"/><circle cx="520" cy="180" r="30" fill="#1d1d1f" stroke="#000"/><circle cx="520" cy="180" r="22" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="520" cy="180" r="5" fill="#555"/><text x="500" y="174" fill="#fff" font-size="16" font-weight="800">+</text><g class="wave"><path d="M560,166 Q570,180 560,194" class="sw"/><path d="M572,156 Q588,180 572,204" class="sw"/></g><text x="498" y="242" class="sm" text-anchor="middle">+</text><text x="685" y="118" class="lbl" text-anchor="middle">Temp sensor</text><rect x="655" y="130" width="60" height="74" rx="5" fill="#3a86d4" stroke="#245d99" stroke-width="2"/><rect x="663" y="139" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="675" y="139" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="687" y="139" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="699" y="139" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="663" y="154" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="675" y="154" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="687" y="154" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="699" y="154" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="663" y="169" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="675" y="169" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="687" y="169" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="699" y="169" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="663" y="184" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="675" y="184" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="687" y="184" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="699" y="184" width="8" height="9" rx="1.5" fill="#1e4f88"/><rect x="650" y="202" width="70" height="30" rx="3" fill="#1f2a33"/><text x="665" y="223" class="pl" text-anchor="middle">S</text><text x="685" y="223" class="pl" text-anchor="middle">+</text><text x="705" y="223" class="pl" text-anchor="middle">−</text><text x="730" y="170" class="sm">DHT11</text><line x1="665" y1="232" x2="665" y2="250" class="leg"/><line x1="685" y1="232" x2="685" y2="250" class="leg"/><line x1="705" y1="232" x2="705" y2="250" class="leg"/><path d="M140,310 L140,375" class="halo"/><path d="M140,310 L140,375" class="w" stroke="#e23b3b"/><circle cx="140" cy="310" r="4.5" fill="#e23b3b" class="dot"/><circle cx="140" cy="375" r="4.5" fill="#e23b3b" class="dot"/><path d="M164,310 L164,405" class="halo"/><path d="M164,310 L164,405" class="w" stroke="#2b2b2b"/><circle cx="164" cy="310" r="4.5" fill="#2b2b2b" class="dot"/><circle cx="164" cy="405" r="4.5" fill="#2b2b2b" class="dot"/><path d="M530,250 L530,405" class="halo"/><path d="M530,250 L530,405" class="w" stroke="#2b2b2b"/><circle cx="530" cy="250" r="4.5" fill="#2b2b2b" class="dot"/><circle cx="530" cy="405" r="4.5" fill="#2b2b2b" class="dot"/><path d="M685,250 L685,375" class="halo"/><path d="M685,250 L685,375" class="w" stroke="#e23b3b"/><circle cx="685" cy="250" r="4.5" fill="#e23b3b" class="dot"/><circle cx="685" cy="375" r="4.5" fill="#e23b3b" class="dot"/><path d="M705,250 L705,405" class="halo"/><path d="M705,250 L705,405" class="w" stroke="#2b2b2b"/><circle cx="705" cy="250" r="4.5" fill="#2b2b2b" class="dot"/><circle cx="705" cy="405" r="4.5" fill="#2b2b2b" class="dot"/><path d="M242,80 L242,20 L450,20 L450,266 L510,266 L510,250" class="halo"/><path d="M242,80 L242,20 L450,20 L450,266 L510,266 L510,250" class="w" stroke="#9b5de5"/><circle cx="242" cy="80" r="4.5" fill="#9b5de5" class="dot"/><circle cx="510" cy="250" r="4.5" fill="#9b5de5" class="dot"/><path d="M386,80 L386,30 L440,30 L440,278 L665,278 L665,250" class="halo"/><path d="M386,80 L386,30 L440,30 L440,278 L665,278 L665,250" class="w" stroke="#f2c200"/><circle cx="386" cy="80" r="4.5" fill="#f2c200" class="dot"/><circle cx="665" cy="250" r="4.5" fill="#f2c200" class="dot"/></svg></figure>
+  <p class="how"><b>How it works:</b> The DHT11 sensor measures the temperature in degrees Celsius. Every second the Arduino reads it and compares it with your limit. Above the limit, it beeps.</p>
+  <div class="two">
+    <div class="card"><h3>You need</h3><ul class="parts"><li>Arduino Uno and USB cable</li><li>DHT11 temperature sensor (the small board with 3 pins)</li><li>Buzzer</li><li>Breadboard and jumper wires</li></ul></div>
+    <div class="card"><h3>Connect the wires</h3><table class="wires"><thead><tr><th>Wire</th><th>From</th><th>To</th></tr></thead><tbody><tr><td><span class="sw" style="background:#f2c200"></span></td><td>DHT11 S (signal)</td><td><b>Pin 2</b></td></tr><tr><td><span class="sw" style="background:#e23b3b"></span></td><td>DHT11 + (middle pin)</td><td><b>5V row (+)</b></td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td>DHT11 −</td><td><b>GND row (−)</b></td></tr><tr><td><span class="sw" style="background:#9b5de5"></span></td><td>Buzzer + leg (long leg)</td><td><b>Pin 8</b></td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td>Buzzer − leg</td><td><b>GND row (−)</b></td></tr><tr><td><span class="sw" style="background:#e23b3b"></span></td><td>Arduino 5V</td><td><b>5V row (+)</b></td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td>Arduino GND</td><td><b>GND row (−)</b></td></tr></tbody></table></div>
+  </div>
+  <p class="note">Always unplug the USB cable before you move any wires.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2><span class="step">2</span> The sketch</h2>
+  <p>Copy the code into the Arduino IDE and press <b>Upload</b> (the arrow button). Only change the numbers in the <mark>yellow box</mark>, then press Upload again.</p>
+  <p class="note">This sketch needs the <b>DHT sensor library</b>. In the Arduino IDE go to <b>Sketch › Include Library › Manage Libraries</b>, search <b>DHT sensor library</b> (by Adafruit) and click <b>Install</b>. Say yes if it asks to install extra libraries too.</p>
+  <div class="code"><div class="codebar"><span>heat_alarm.ino</span><button class="copy" type="button">Copy code</button></div><pre><span class="c">// PROJECT 5: HEAT ALARM</span>
+<span class="c">// Beeps when the temperature goes above the limit.</span>
+<span class="t">#include</span> &lt;<span class="k">DHT</span>.h&gt;
+
+<span class="chg first"><span class="c">// ========== CHANGE ME! ==========</span></span><span class="chg"><span class="t">const</span> <span class="t">int</span> <span class="k">HOT_LIMIT</span> = <span class="n">10</span>;      <span class="c">// beep when it is warmer than this (degrees C)</span></span><span class="chg"><span class="t">const</span> <span class="t">int</span> <span class="k">BEEP_TONE</span> = <span class="n">2000</span>;    <span class="c">// the alarm sound: 200 = low, 3000 = high</span></span><span class="chg last"><span class="c">// ================================</span></span>
+<span class="c">// Pins (they match the wires, no need to change)</span>
+<span class="t">const</span> <span class="t">int</span> <span class="k">DHT_PIN</span> = <span class="n">2</span>;
+<span class="t">const</span> <span class="t">int</span> <span class="k">BUZZER_PIN</span> = <span class="n">8</span>;
+
+<span class="k">DHT</span> sensor(<span class="k">DHT_PIN</span>, <span class="k">DHT11</span>);
+
+<span class="t">void</span> setup() {
+  pinMode(<span class="k">BUZZER_PIN</span>, <span class="k">OUTPUT</span>);
+  Serial.begin(9600);
+  sensor.begin();
+}
+
+<span class="t">void</span> loop() {
+  <span class="t">float</span> temp = sensor.readTemperature();    <span class="c">// read the temperature</span>
+
+  <span class="t">if</span> (isnan(temp)) {                          <span class="c">// no answer from the sensor?</span>
+    Serial.println(&quot;Can&#x27;t read the sensor. Check the wires!&quot;);
+    delay(2000);
+    <span class="t">return</span>;
+  }
+
+  Serial.print(&quot;Temperature: &quot;);
+  Serial.print(temp);
+  Serial.println(&quot; C&quot;);                       <span class="c">// see it in Tools &gt; Serial Monitor</span>
+
+  <span class="t">if</span> (temp &gt; <span class="k">HOT_LIMIT</span>) {
+    tone(<span class="k">BUZZER_PIN</span>, <span class="k">BEEP_TONE</span>, 300);         <span class="c">// too hot: BEEP!</span>
+  } <span class="t">else</span> {
+    noTone(<span class="k">BUZZER_PIN</span>);                       <span class="c">// ok: quiet</span>
+  }
+  delay(1000);                                <span class="c">// the DHT11 likes 1 second rest</span>
+}
+</pre></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2><span class="step">3</span> Try this</h2>
+  <p>Change the number, press Upload, and watch what happens.</p>
+  <div class="tries"><div class="try"><span class="num">1</span><code>HOT_LIMIT = 10</code><p>The classroom is warmer than 10°C, so it beeps right away.</p></div><div class="try"><span class="num">2</span><code>HOT_LIMIT = 35</code><p>Silence. The room is not that hot.</p></div><div class="try"><span class="num">3</span><code>HOT_LIMIT = 2 more than the room</code><p>Open the Serial Monitor, see the room temperature, add 2. Now hold the sensor in your warm hand and wait!</p></div></div>
+  <div class="challenge"><h3>Challenge</h3><p>Add a &quot;too cold&quot; alarm with a low beep, too.</p>
+  <details><summary>Need a hint?</summary><p>Add <code>const int COLD_LIMIT = 15;</code> at the top. Then, before the last <code>else</code>, add: <code>else if (temp &lt; COLD_LIMIT) { tone(BUZZER_PIN, 300, 300); }</code></p></details></div>
+</div></section>
+<nav class="pager wrap"><a href="4-parking-beeper.html">← Parking beeper</a><a href="6-street-light.html" class="nx">Street light →</a></nav>
+</main>
+<script>{
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.code').querySelector('pre');
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied!'}
+  catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Now press Ctrl+C'}
+  setTimeout(()=>{b.textContent='Copy code'},2500);
+}));
+}</script>
+</body></html>

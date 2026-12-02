@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project 4: Parking beeper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--acc:#0d9488;--on:#fff">
+<header class="top">
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">← All projects</a><span>Project 4 of 6</span></nav>
+    <h1>Parking beeper</h1>
+    <p class="lead">Just like a real car: beep... beep.. beep. beepbeep BEEEEP as you get closer to the wall.</p>
+    <p class="chips"><span>You change:</span><code>START_DISTANCE</code><code>STOP_DISTANCE</code><code>BEEP_TONE</code></p>
+  </div>
+</header>
+<main>
+<section class="band"><div class="wrap">
+  <h2><span class="step">1</span> Build it</h2>
+  <figure class="dia"><svg viewBox="0 0 800 425" role="img" aria-label="Wiring diagram"><defs><pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.2" fill="#9aa3ad"/></pattern></defs><rect x="100" y="367" width="690" height="16" rx="8" fill="#ffe1e1" stroke="#e23b3b" stroke-width="2"/><text x="92" y="380" class="rl" fill="#e23b3b" text-anchor="end">+ 5V</text><rect x="100" y="397" width="690" height="16" rx="8" fill="#dfe8ff" stroke="#3a6ee8" stroke-width="2"/><text x="92" y="410" class="rl" fill="#3a6ee8" text-anchor="end">− GND</text><rect x="20" y="50" width="400" height="280" rx="14" class="pcb"/><rect x="4" y="96" width="66" height="54" rx="4" fill="#c9ced6" stroke="#8b939e" stroke-width="2"/><rect x="10" y="106" width="20" height="34" rx="2" fill="#9aa2ad"/><rect x="4" y="236" width="58" height="52" rx="6" fill="#1c1c1c"/><circle cx="34" cy="262" r="10" fill="#3a3a3a"/><rect x="210" y="196" width="170" height="36" rx="3" fill="#1b1b1b"/><rect x="214" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="214" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="226" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="226" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="238" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="238" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="250" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="250" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="262" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="262" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="274" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="274" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="286" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="286" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="298" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="298" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="310" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="310" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="322" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="322" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="334" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="334" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="346" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="346" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="358" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="358" y="232" width="5" height="6" fill="#bfc5cc"/><rect x="370" y="190" width="5" height="6" fill="#bfc5cc"/><rect x="370" y="232" width="5" height="6" fill="#bfc5cc"/><text x="120" y="190" class="uno">UNO</text><circle cx="92" cy="200" r="9" fill="#e8e8e8" stroke="#999"/><text x="92" y="228" class="pl" text-anchor="middle">reset</text><rect x="97" y="68" width="302" height="24" rx="3" fill="#1b1b1b"/><rect x="103" y="298" width="296" height="24" rx="3" fill="#1b1b1b"/><rect x="105" y="75" width="10" height="10" fill="#555"/><text x="107" y="110" class="pl sm2" text-anchor="middle">GND</text><rect x="127" y="75" width="10" height="10" fill="#555"/><text x="132" y="110" class="pl" text-anchor="middle">13</text><rect x="149" y="75" width="10" height="10" fill="#555"/><text x="154" y="110" class="pl" text-anchor="middle">12</text><rect x="171" y="75" width="10" height="10" fill="#555"/><text x="176" y="110" class="pl" text-anchor="middle">11</text><rect x="193" y="75" width="10" height="10" fill="#555"/><text x="198" y="110" class="pl" text-anchor="middle">10</text><rect x="215" y="75" width="10" height="10" fill="#555"/><text x="220" y="110" class="pl" text-anchor="middle">9</text><rect x="237" y="75" width="10" height="10" fill="#555"/><text x="242" y="110" class="pl" text-anchor="middle">8</text><rect x="271" y="75" width="10" height="10" fill="#555"/><text x="276" y="110" class="pl" text-anchor="middle">7</text><rect x="293" y="75" width="10" height="10" fill="#555"/><text x="298" y="110" class="pl" text-anchor="middle">6</text><rect x="315" y="75" width="10" height="10" fill="#555"/><text x="320" y="110" class="pl" text-anchor="middle">5</text><rect x="337" y="75" width="10" height="10" fill="#555"/><text x="342" y="110" class="pl" text-anchor="middle">4</text><rect x="359" y="75" width="10" height="10" fill="#555"/><text x="364" y="110" class="pl" text-anchor="middle">3</text><rect x="381" y="75" width="10" height="10" fill="#555"/><text x="386" y="110" class="pl" text-anchor="middle">2</text><text x="331" y="130" class="pl" text-anchor="middle" opacity=".8">DIGITAL pins</text><rect x="111" y="305" width="10" height="10" fill="#555"/><text x="116" y="292" class="pl sm2" text-anchor="middle">3V3</text><rect x="135" y="305" width="10" height="10" fill="#555"/><text x="140" y="292" class="pl sm2" text-anchor="middle">5V</text><rect x="159" y="305" width="10" height="10" fill="#555"/><text x="164" y="292" class="pl sm2" text-anchor="middle">GND</text><rect x="183" y="305" width="10" height="10" fill="#555"/><text x="188" y="292" class="pl sm2" text-anchor="middle">GND</text><rect x="207" y="305" width="10" height="10" fill="#555"/><text x="212" y="292" class="pl sm2" text-anchor="middle">Vin</text><rect x="261" y="305" width="10" height="10" fill="#555"/><text x="266" y="292" class="pl sm2" text-anchor="middle">A0</text><rect x="285" y="305" width="10" height="10" fill="#555"/><text x="290" y="292" class="pl sm2" text-anchor="middle">A1</text><rect x="309" y="305" width="10" height="10" fill="#555"/><text x="314" y="292" class="pl sm2" text-anchor="middle">A2</text><rect x="333" y="305" width="10" height="10" fill="#555"/><text x="338" y="292" class="pl sm2" text-anchor="middle">A3</text><rect x="357" y="305" width="10" height="10" fill="#555"/><text x="362" y="292" class="pl sm2" text-anchor="middle">A4</text><rect x="381" y="305" width="10" height="10" fill="#555"/><text x="386" y="292" class="pl sm2" text-anchor="middle">A5</text><text x="326" y="270" class="pl" text-anchor="middle" opacity=".8">ANALOG</text><text x="164" y="270" class="pl" text-anchor="middle" opacity=".8">POWER</text><circle cx="242" cy="80" r="10" class="use"/><circle cx="276" cy="80" r="10" class="use"/><circle cx="298" cy="80" r="10" class="use"/><circle cx="164" cy="310" r="10" class="use"/><circle cx="140" cy="310" r="10" class="use"/><text x="510" y="138" class="lbl" text-anchor="middle">Buzzer</text><line x1="500" y1="200" x2="500" y2="250" class="leg"/><line x1="520" y1="200" x2="520" y2="250" class="leg"/><circle cx="510" cy="180" r="30" fill="#1d1d1f" stroke="#000"/><circle cx="510" cy="180" r="22" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="510" cy="180" r="5" fill="#555"/><text x="490" y="174" fill="#fff" font-size="16" font-weight="800">+</text><g class="wave"><path d="M550,166 Q560,180 550,194" class="sw"/><path d="M562,156 Q578,180 562,204" class="sw"/></g><text x="488" y="242" class="sm" text-anchor="middle">+</text><text x="690" y="128" class="lbl" text-anchor="middle">Distance sensor</text><rect x="610" y="140" width="160" height="92" rx="6" fill="#2c6fc0" stroke="#1d4f8c" stroke-width="2"/><circle cx="650" cy="174" r="26" fill="#d9dee4" stroke="#8d97a3" stroke-width="3"/><circle cx="650" cy="174" r="17" fill="#5f6873"/><circle cx="650" cy="174" r="17" fill="url(#mesh)"/><circle cx="730" cy="174" r="26" fill="#d9dee4" stroke="#8d97a3" stroke-width="3"/><circle cx="730" cy="174" r="17" fill="#5f6873"/><circle cx="730" cy="174" r="17" fill="url(#mesh)"/><rect x="680" y="154" width="20" height="12" rx="3" fill="#c9ced6"/><line x1="644" y1="232" x2="644" y2="250" class="leg"/><text x="644" y="224" class="pl sm2" text-anchor="middle">VCC</text><line x1="674" y1="232" x2="674" y2="250" class="leg"/><text x="674" y="224" class="pl sm2" text-anchor="middle">Trig</text><line x1="706" y1="232" x2="706" y2="250" class="leg"/><text x="706" y="224" class="pl sm2" text-anchor="middle">Echo</text><line x1="738" y1="232" x2="738" y2="250" class="leg"/><text x="738" y="224" class="pl sm2" text-anchor="middle">GND</text><path d="M140,310 L140,375" class="halo"/><path d="M140,310 L140,375" class="w" stroke="#e23b3b"/><circle cx="140" cy="310" r="4.5" fill="#e23b3b" class="dot"/><circle cx="140" cy="375" r="4.5" fill="#e23b3b" class="dot"/><path d="M164,310 L164,405" class="halo"/><path d="M164,310 L164,405" class="w" stroke="#2b2b2b"/><circle cx="164" cy="310" r="4.5" fill="#2b2b2b" class="dot"/><circle cx="164" cy="405" r="4.5" fill="#2b2b2b" class="dot"/><path d="M520,250 L520,405" class="halo"/><path d="M520,250 L520,405" class="w" stroke="#2b2b2b"/><circle cx="520" cy="250" r="4.5" fill="#2b2b2b" class="dot"/><circle cx="520" cy="405" r="4.5" fill="#2b2b2b" class="dot"/><path d="M644,250 L644,375" class="halo"/><path d="M644,250 L644,375" class="w" stroke="#e23b3b"/><circle cx="644" cy="250" r="4.5" fill="#e23b3b" class="dot"/><circle cx="644" cy="375" r="4.5" fill="#e23b3b" class="dot"/><path d="M738,250 L738,405" class="halo"/><path d="M738,250 L738,405" class="w" stroke="#2b2b2b"/><circle cx="738" cy="250" r="4.5" fill="#2b2b2b" class="dot"/><circle cx="738" cy="405" r="4.5" fill="#2b2b2b" class="dot"/><path d="M242,80 L242,20 L450,20 L450,266 L500,266 L500,250" class="halo"/><path d="M242,80 L242,20 L450,20 L450,266 L500,266 L500,250" class="w" stroke="#9b5de5"/><circle cx="242" cy="80" r="4.5" fill="#9b5de5" class="dot"/><circle cx="500" cy="250" r="4.5" fill="#9b5de5" class="dot"/><path d="M276,80 L276,30 L440,30 L440,278 L674,278 L674,250" class="halo"/><path d="M276,80 L276,30 L440,30 L440,278 L674,278 L674,250" class="w" stroke="#f2c200"/><circle cx="276" cy="80" r="4.5" fill="#f2c200" class="dot"/><circle cx="674" cy="250" r="4.5" fill="#f2c200" class="dot"/><path d="M298,80 L298,40 L430,40 L430,290 L706,290 L706,250" class="halo"/><path d="M298,80 L298,40 L430,40 L430,290 L706,290 L706,250" class="w" stroke="#22b14c"/><circle cx="298" cy="80" r="4.5" fill="#22b14c" class="dot"/><circle cx="706" cy="250" r="4.5" fill="#22b14c" class="dot"/></svg></figure>
+  <p class="how"><b>How it works:</b> The sensor measures the distance many times a second. The closer the car, the shorter the pause between beeps. Very close means one long beep: STOP!</p>
+  <div class="two">
+    <div class="card"><h3>You need</h3><ul class="parts"><li>Arduino Uno and USB cable</li><li>Distance sensor HC-SR04</li><li>Buzzer (a &quot;passive&quot; buzzer can play different tones)</li><li>Breadboard and jumper wires</li><li>A toy car, a book or your hand</li></ul></div>
+    <div class="card"><h3>Connect the wires</h3><table class="wires"><thead><tr><th>Wire</th><th>From</th><th>To</th></tr></thead><tbody><tr><td><span class="sw" style="background:#9b5de5"></span></td><td>Buzzer + leg (long leg)</td><td><b>Pin 8</b></td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td>Buzzer − leg</td><td><b>GND row (−)</b></td></tr><tr><td><span class="sw" style="background:#f2c200"></span></td><td>Sensor Trig</td><td><b>Pin 7</b></td></tr><tr><td><span class="sw" style="background:#22b14c"></span></td><td>Sensor Echo</td><td><b>Pin 6</b></td></tr><tr><td><span class="sw" style="background:#e23b3b"></span></td><td>Sensor VCC</td><td><b>5V row (+)</b></td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td>Sensor GND</td><td><b>GND row (−)</b></td></tr><tr><td><span class="sw" style="background:#e23b3b"></span></td><td>Arduino 5V</td><td><b>5V row (+)</b></td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td>Arduino GND</td><td><b>GND row (−)</b></td></tr></tbody></table></div>
+  </div>
+  <p class="note">Always unplug the USB cable before you move any wires.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2><span class="step">2</span> The sketch</h2>
+  <p>Copy the code into the Arduino IDE and press <b>Upload</b> (the arrow button). Only change the numbers in the <mark>yellow box</mark>, then press Upload again.</p>
+  
+  <div class="code"><div class="codebar"><span>parking_beeper.ino</span><button class="copy" type="button">Copy code</button></div><pre><span class="c">// PROJECT 4: PARKING BEEPER</span>
+<span class="c">// The closer the car, the faster the beeps.</span>
+
+<span class="chg first"><span class="c">// ========== CHANGE ME! ==========</span></span><span class="chg"><span class="t">const</span> <span class="t">int</span> <span class="k">START_DISTANCE</span> = <span class="n">50</span>;  <span class="c">// start beeping when closer than this (cm)</span></span><span class="chg"><span class="t">const</span> <span class="t">int</span> <span class="k">STOP_DISTANCE</span> = <span class="n">5</span>;    <span class="c">// closer than this = one long beep: STOP! (cm)</span></span><span class="chg"><span class="t">const</span> <span class="t">int</span> <span class="k">BEEP_TONE</span> = <span class="n">1000</span>;     <span class="c">// the sound: 200 = low, 3000 = high and squeaky</span></span><span class="chg last"><span class="c">// ================================</span></span>
+<span class="c">// Pins (they match the wires, no need to change)</span>
+<span class="t">const</span> <span class="t">int</span> <span class="k">TRIG_PIN</span> = <span class="n">7</span>;
+<span class="t">const</span> <span class="t">int</span> <span class="k">ECHO_PIN</span> = <span class="n">6</span>;
+<span class="t">const</span> <span class="t">int</span> <span class="k">BUZZER_PIN</span> = <span class="n">8</span>;
+
+<span class="t">void</span> setup() {
+  pinMode(<span class="k">TRIG_PIN</span>, <span class="k">OUTPUT</span>);
+  pinMode(<span class="k">ECHO_PIN</span>, <span class="k">INPUT</span>);
+  pinMode(<span class="k">BUZZER_PIN</span>, <span class="k">OUTPUT</span>);
+  Serial.begin(9600);
+}
+
+<span class="c">// Ask the sensor how far away the car is (in cm)</span>
+<span class="t">int</span> readDistance() {
+  digitalWrite(<span class="k">TRIG_PIN</span>, <span class="k">LOW</span>);
+  delayMicroseconds(2);
+  digitalWrite(<span class="k">TRIG_PIN</span>, <span class="k">HIGH</span>);         <span class="c">// send a &quot;ping&quot; sound</span>
+  delayMicroseconds(10);
+  digitalWrite(<span class="k">TRIG_PIN</span>, <span class="k">LOW</span>);
+  <span class="t">long</span> echoTime = pulseIn(<span class="k">ECHO_PIN</span>, <span class="k">HIGH</span>, 30000);  <span class="c">// wait for the echo</span>
+  <span class="t">if</span> (echoTime == 0) <span class="t">return</span> 999;        <span class="c">// no echo = nothing there</span>
+  <span class="t">return</span> echoTime / 58;                 <span class="c">// turn the time into cm</span>
+}
+
+<span class="t">void</span> loop() {
+  <span class="t">int</span> distance = readDistance();
+  Serial.println(distance);         <span class="c">// see it in Tools &gt; Serial Monitor</span>
+
+  <span class="t">if</span> (distance &lt; <span class="k">STOP_DISTANCE</span>) {
+    tone(<span class="k">BUZZER_PIN</span>, <span class="k">BEEP_TONE</span>);    <span class="c">// STOP! one long beep</span>
+    delay(50);
+  } <span class="t">else</span> <span class="t">if</span> (distance &lt; <span class="k">START_DISTANCE</span>) {
+    tone(<span class="k">BUZZER_PIN</span>, <span class="k">BEEP_TONE</span>, 50);  <span class="c">// a short beep</span>
+    delay(distance * 10);             <span class="c">// closer = shorter wait = faster beeps</span>
+  } <span class="t">else</span> {
+    noTone(<span class="k">BUZZER_PIN</span>);             <span class="c">// far away: quiet</span>
+    delay(50);
+  }
+}
+</pre></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2><span class="step">3</span> Try this</h2>
+  <p>Change the number, press Upload, and watch what happens.</p>
+  <div class="tries"><div class="try"><span class="num">1</span><code>START_DISTANCE = 20</code><p>It stays quiet until the car is quite close.</p></div><div class="try"><span class="num">2</span><code>BEEP_TONE = 300</code><p>A deep, low beep like a big truck.</p></div><div class="try"><span class="num">3</span><code>BEEP_TONE = 3000</code><p>A high, squeaky beep. Which one do you like?</p></div></div>
+  <div class="challenge"><h3>Challenge</h3><p>Make the beeps speed up even faster as the car gets closer.</p>
+  <details><summary>Need a hint?</summary><p>Find <code>delay(distance * 10);</code> and try <code>distance * 5</code> or <code>distance * 20</code>. What changes?</p></details></div>
+</div></section>
+<nav class="pager wrap"><a href="3-wave-flag.html">← Wave a flag</a><a href="5-heat-alarm.html" class="nx">Heat alarm →</a></nav>
+</main>
+<script>{
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.code').querySelector('pre');
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied!'}
+  catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Now press Ctrl+C'}
+  setTimeout(()=>{b.textContent='Copy code'},2500);
+}));
+}</script>
+</body></html>
